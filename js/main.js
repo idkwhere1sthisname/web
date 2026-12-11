@@ -807,3 +807,112 @@ function jumpToWCancel(url,type="str") {
 function nosite(u) {
     KTV_ShowDoubleBtnAlert("this site isn't up anymore. rip.","i don't care",u,"OK, go back","#",false,"FLASHPLAYERSE",false,true)
 }
+
+async function checkuptime() {
+    const abort = new AbortController();
+    const timeout = setTimeout(() => {
+        abort.abort("timeout exceeded");
+        return false;
+    }, 10000);
+    showSpinnerWithoutBackground();
+    try {
+        const resp = await fetch("https://api.idkwh.ct8.pl/cgi-bin/rc24tag.cgi", {signal:abort.signal});
+        clearTimeout(timeout);
+        if (parseInt(resp.status) == parseInt("200")) {
+            imgsrc = await resp.text()
+            return true;
+        }
+        return false;
+    } catch (e) {
+        return false;
+    }
+}
+async function checktop5tracks() {
+    const abort = new AbortController();
+    const timeout = setTimeout(() => {
+        abort.abort("timeout exceeded");
+        return false;
+    }, 15000);
+    try {
+        const response = await fetch('https://api.idkwh.ct8.pl/api/spotify/top.php', { signal: abort.signal });
+        if (!response.ok) {
+            console.error(`api error::${response.status}`);
+        }
+        const data = await response.json();
+        return data.tracks;
+    } catch (error) {
+        if (error.name === 'AbortError') {
+            console.error('timed out/aborted');
+        } else {
+            console.error('error::', error);
+        }
+        return [];
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
+function rendertracksJSON(tracks) {
+    const container = document.getElementById('topsongs');
+    container.replaceChildren();
+    tracks.forEach(track => {
+        const maindiv = document.createElement('div');
+        maindiv.className = 'track';
+        const coverWrapper = document.createElement('div');
+        coverWrapper.style.position = 'relative';
+        const i_cover = document.createElement('img');
+        i_cover.src = track.cover || '';
+        i_cover.alt = track.album || 'album cover';
+        i_cover.title = track.album || 'album cover';
+        i_cover.draggable = "false";
+        const spotifyLink = document.createElement('a');
+        spotifyLink.className = "spotifylink";
+        spotifyLink.href = track.spotify_url || '#';
+        spotifyLink.target = '_blank';
+        spotifyLink.rel = 'noopener noreferrer';
+        spotifyLink.title = 'open in spotify';
+        const logoimg = document.createElement('img');
+        logoimg.className = 'logojump';
+        logoimg.src = 'https://storage.googleapis.com/pr-newsroom-wp/1/2023/05/Spotify_Primary_Logo_RGB_Black.png';
+        logoimg.style.cssText = "position:absolute;top:10px;right:10px;width:25px;height:25px;object-fit:contain;background:white;padding:3px;border-radius:50%;";
+        coverWrapper.append(i_cover);
+        const info = document.createElement('div');
+        info.className = 'trackInfo';
+        const h_title = document.createElement('h3');
+        h_title.textContent = `${track.rank}. ${track.name}`;
+        h_title.style.fontSize = "22px";
+        const p_artist = document.createElement('p');
+        p_artist.style.fontSize = "18px";
+        p_artist.textContent = track.artist;
+        const p_playcount = document.createElement('p');
+        p_playcount.style.fontSize = "14px";
+        if (track.playcount === 1) {
+            p_playcount.innerHTML = `played 1 time<BR><BR>`;
+        } else {
+            p_playcount.innerHTML = `played ${track.playcount} times<BR><BR>`;
+        }
+        info.append(h_title,p_artist,p_playcount);
+        if (track.preview) {
+            const audio = document.createElement('audio');
+            audio.controls = true;
+            audio.preload = 'none';
+            audio.src = track.preview;
+            spotifyLink.appendChild(logoimg);
+            info.appendChild(audio);
+        } else if (track.spotify_embed) {
+            const iframe = document.createElement('iframe');
+            iframe.src = track.spotify_embed;
+            iframe.width = '100%';
+            iframe.height = '80';
+            iframe.style.border = 'none';
+            iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+            info.appendChild(iframe);
+        }
+        if (track.cached) {
+            cacheErr = document.getElementById("cacheError");
+            cacheErr.innerHTML = "&nbsp;an API error has occurred. using songs from" + new Date(track.cache_timestamp * 1000);
+        }
+        maindiv.append(coverWrapper,info,spotifyLink);
+        container.appendChild(maindiv);
+    });
+}

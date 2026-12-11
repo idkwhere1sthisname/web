@@ -473,3 +473,57 @@ a:visited {color:rgb(155, 5, 155)}
     -webkit-user-select: none;
     user-select: none;
 }
+
+#topsongs {
+    display: grid;
+    gap: 12px;
+    font-family: Arial, sans-serif;
+}
+.track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #181818;
+    color: white;
+}
+.track .spotifylink {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    width: 22px;
+    height: 22px;
+    z-index: 2;
+}
+
+.track .spotifylink img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.track img {
+    width: 72px;
+    height: 72px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.trackInfo {
+    flex: 1;
+    min-width: 0;
+}
+.trackInfo h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+}
+.trackInfo p {
+    margin: 0;
+    color: #aaa;
+    font-size: 13px;
+}
+.track audio {
+    width: 100%;
+    height: 32px;
+    margin-top: 8px;
+}

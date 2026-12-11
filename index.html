@@ -46,30 +46,13 @@
     </style>
     <script type="text/javascript" language="JavaScript">
         var imgsrc;
-        async function checkuptime() {
-            const abort = new AbortController();
-            const timeout = setTimeout(()=>{
-                abort.abort("timeout exceeded");
-                return false;
-            },10000);
-            showSpinnerWithoutBackground();
-            try {
-                // hope this actually works 🤞
-                // it does
-                const resp = await fetch("https://api.idkwh.ct8.pl/cgi-bin/rc24tag.cgi",{signal:abort.signal});
-                clearTimeout(timeout);
-                if (parseInt(resp.status) == parseInt("200")) {
-                    imgsrc = await resp.text()
-                    return true;
-                }
-                return false;
-            } catch (e) {
-                return false;
-            }
-        }
-        checkuptime().then(isup=>{
+        Promise.all([
+            checkuptime(),
+            checktop5tracks()
+        ]).then(([isup,tracks]) => {
+            rendertracksJSON(tracks ?? []);
             initPage(isup);
-        })
+        });
         function initPage(isup) {
             showSpinnerWithoutBackground();
             const $frame = $("#incrementbadge");
@@ -281,11 +264,15 @@
     </div>
     <div class="box buttonbox" style="background:url('/images/bgalt2.gif');">
         <h1 style="color: yellow;-webkit-user-select:none;user-select:none">other stuff</h1>
+        <span class="deftext miniheader" style="font-size: 30px !important;user-select: auto;" id="riitagtext">my riitag</span><BR><BR>
         <a onclick="javascript:jumpToWithOtherGradient('https://riitag.t0g3pii.de/user/876190978065719326')" onmouseover="playsnd('pw_sel.wav')" id="riitagdiv"><img src id="riitagimg" alt="RiiTag" /><BR/></a>
-        <span class="deftext" id="riitagtext">my riitag</span>
         <div class="decorBL">
             <img src="/images/android-chrome-192x192.png" draggable="false" width="50" class="rotBL" />
         </div>
+        <br><br>
+        <span class="deftext miniheader" style="user-select:auto;" id="songs">songs i really like and that you should check out (updates periodically, my top 5 songs i listened to rn)</span><span id="cacheError"></span><BR><BR>
+        <br>
+        <div id="topsongs"></div>
     </div>
 </body>
 </html>
