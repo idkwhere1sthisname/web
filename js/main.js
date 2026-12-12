@@ -832,7 +832,7 @@ async function checktop5tracks() {
     const timeout = setTimeout(() => {
         abort.abort("timeout exceeded");
         return false;
-    }, 15000);
+    }, 20000);
     try {
         const response = await fetch('https://api.idkwh.ct8.pl/api/spotify/top.php', { signal: abort.signal });
         if (!response.ok) {
@@ -856,7 +856,7 @@ function rendertracksJSON(tracks) {
     const container = document.getElementById('topsongs');
     container.replaceChildren();
     if (tracks) {
-        document.getElementById("songs").innerHTML = "<BR>songs i really like and that you should check out (updates periodically, my top <span id=\"Amount\">" + tracks.amount + "</span> songs i listened to rn)";
+        document.getElementById("Amount").innerText = tracks.amount;
     }
     tracks.tracks.forEach(track => {
         const maindiv = document.createElement('div');
@@ -914,8 +914,6 @@ function rendertracksJSON(tracks) {
         if (track.cached) {
             cacheErr = document.getElementById("cacheError");
             cacheErr.innerHTML = "&nbsp;an API error has occurred. using songs from" + new Date(track.cache_timestamp * 1000) + "<BR>";
-        } else {
-            document.getElementById("songs").innerHTML = "<BR>songs i really like and that you should check out (updates periodically, my top <span id=\"Amount\">" + tracks.amount +"</span> songs i listened to rn)<BR><BR>"
         }
         maindiv.append(coverWrapper,info,spotifyLink);
         container.appendChild(maindiv);
