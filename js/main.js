@@ -839,7 +839,7 @@ async function checktop5tracks() {
             console.error(`api error::${response.status}`);
         }
         const data = await response.json();
-        return data.tracks;
+        return data;
     } catch (error) {
         if (error.name === 'AbortError') {
             console.error('timed out/aborted');
@@ -855,7 +855,10 @@ async function checktop5tracks() {
 function rendertracksJSON(tracks) {
     const container = document.getElementById('topsongs');
     container.replaceChildren();
-    tracks.forEach(track => {
+    if (tracks) {
+        document.getElementById("songs").innerHTML = "<BR>songs i really like and that you should check out (updates periodically, my top <span id=\"Amount\">" + tracks.amount + "</span> songs i listened to rn)";
+    }
+    tracks.tracks.forEach(track => {
         const maindiv = document.createElement('div');
         maindiv.className = 'track';
         const coverWrapper = document.createElement('div');
@@ -910,7 +913,9 @@ function rendertracksJSON(tracks) {
         }
         if (track.cached) {
             cacheErr = document.getElementById("cacheError");
-            cacheErr.innerHTML = "&nbsp;an API error has occurred. using songs from" + new Date(track.cache_timestamp * 1000);
+            cacheErr.innerHTML = "&nbsp;an API error has occurred. using songs from" + new Date(track.cache_timestamp * 1000) + "<BR>";
+        } else {
+            document.getElementById("songs").innerHTML = "<BR>songs i really like and that you should check out (updates periodically, my top <span id=\"Amount\">" + tracks.amount +"</span> songs i listened to rn)<BR><BR>"
         }
         maindiv.append(coverWrapper,info,spotifyLink);
         container.appendChild(maindiv);
