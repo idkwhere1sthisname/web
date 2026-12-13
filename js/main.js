@@ -50,6 +50,13 @@ function initClock() {
     startClockcmn();
 }
 
+const apiHeaders = {
+    "User-Agent": "-",
+    "Accept": "application/json; charset=utf-8",
+    "Accept-Language": "en-US;q=1.0,en;q=0.9,*;q=0.5",
+    "Save-Data": "on",
+}
+
 function initFavicon(PATH, frames, interval) {
     //let uacheck = navigator.userAgent.toLowerCase().includes("firefox");
     let ico = document.querySelector("link[rel='icon']") || document.createElement("link");
@@ -816,7 +823,7 @@ async function checkuptime() {
     }, 10000);
     showSpinnerWithoutBackground();
     try {
-        const resp = await fetch("https://api.idkwhereisthis.name/cgi-bin/rc24tag.cgi", {signal:abort.signal});
+        const resp = await fetch("https://api.idkwhereisthis.name/cgi-bin/rc24tag.cgi", {signal:abort.signal,headers:apiHeaders});
         clearTimeout(timeout);
         if (parseInt(resp.status) == parseInt("200")) {
             imgsrc = await resp.text()
@@ -834,7 +841,7 @@ async function checktop5tracks() {
         return false;
     }, 20000);
     try {
-        const response = await fetch('https://api.idkwhereisthis.name/api/spotify/top.php', { signal: abort.signal });
+        const response = await fetch('https://api.idkwhereisthis.name/api/spotify/top.php', {signal:abort.signal,headers:apiHeaders});
         if (!response.ok) {
             console.error(`api error::${response.status}`);
         }
