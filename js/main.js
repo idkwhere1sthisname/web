@@ -816,7 +816,7 @@ async function checkuptime() {
     }, 10000);
     showSpinnerWithoutBackground();
     try {
-        const resp = await fetch("https://api.idkwh.ct8.pl/cgi-bin/rc24tag.cgi", {signal:abort.signal});
+        const resp = await fetch("https://api.idkwhereisthis.name/cgi-bin/rc24tag.cgi", {signal:abort.signal});
         clearTimeout(timeout);
         if (parseInt(resp.status) == parseInt("200")) {
             imgsrc = await resp.text()
@@ -834,7 +834,7 @@ async function checktop5tracks() {
         return false;
     }, 20000);
     try {
-        const response = await fetch('https://api.idkwh.ct8.pl/api/spotify/top.php', { signal: abort.signal });
+        const response = await fetch('https://api.idkwhereisthis.name/api/spotify/top.php', { signal: abort.signal });
         if (!response.ok) {
             console.error(`api error::${response.status}`);
         }
