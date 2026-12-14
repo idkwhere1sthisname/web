@@ -42,6 +42,10 @@
             cursor: pointer;
             border: 3px #34be34;
             border-style: ridge;
+            width: min(400px,100%);
+            height: auto;
+            aspect-ratio: 8/3;
+            object-fit: contain;
         }
     </style>
     <script type="text/javascript" language="JavaScript">
@@ -50,7 +54,11 @@
             checkuptime(),
             checktop5tracks()
         ]).then(([isup,tracks]) => {
-            rendertracksJSON(tracks ?? []);
+            if (!tracks || !Array.isArray(tracks.tracks)) {
+                rendererrorJSON();
+            } else {
+                rendertracksJSON(tracks);
+            }
             initPage(isup);
         });
         function initPage(isup) {
@@ -271,8 +279,7 @@
         <div class="decorBL">
             <img src="/images/android-chrome-192x192.png" draggable="false" width="50" class="rotBL" />
         </div><BR>
-        <span class="deftext miniheader" style="user-select:auto;" id="songs">songs i really like and that you should check out (updates periodically, my top <span id="Amount">...</span> songs i listened to rn)</span><span id="cacheError"></span>
-        <BR><BR>
+        <span class="deftext miniheader" style="user-select:auto;" id="songs">songs i really like and that you should check out (updates periodically, my top <span id="Amount">&hellip;&hellip;&hellip;</span> songs)</span><span id="cacheError"></span><span id="dynbr"><BR><BR></span>
         <div id="topsongs"><span class="deftext" style="color: #323232 !important;">Please wait...</div>
     </div>
 </body>

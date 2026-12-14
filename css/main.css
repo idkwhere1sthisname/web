@@ -475,29 +475,19 @@ a:visited {color:rgb(155, 5, 155)}
 }
 
 #topsongs {
-    display: grid;
-    gap: 12px;
-    font-family: Arial, sans-serif;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    align-items: flex-start;
 }
 .track {
+    flex: 0 0 220px;
+    width: 220px;
+    height: auto;
+    box-sizing: border-box;
     position: relative;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px;
-    border-radius: 12px;
-    background: #181818;
-    color: white;
 }
-.track .spotifylink {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    width: 22px;
-    height: 22px;
-    z-index: 2;
-}
-
 .track .spotifylink img {
     width: 100%;
     height: 100%;
@@ -510,20 +500,102 @@ a:visited {color:rgb(155, 5, 155)}
     object-fit: cover;
 }
 .trackInfo {
-    flex: 1;
+    width: 100%;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 .trackInfo h3 {
-    margin: 0 0 5px;
-    font-size: 15px;
+    margin: 0;
+    font-size: 17px;
+    color: white;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 .trackInfo p {
     margin: 0;
     color: #aaa;
     font-size: 13px;
 }
+.track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px;
+    border: 3px dotted #6910bd;
+    border-radius: 12px;
+    background: #181818;
+    color: white;
+    width: 220px;
+    height: auto;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+.track:hover {
+    border-color: #cc00ff;
+}
+.track .coverwrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1;
+    flex-shrink: 0;
+}
+.track .coverwrap > img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.track .coverwrap .spotifylink {
+    position: absolute;
+    top: auto;
+    bottom: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    z-index: 3;
+}
+.coverplayicn {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.coverwrap:hover .coverplayicn {
+    opacity: 1;
+}
+.coverplayicn img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    pointer-events: none;
+}
 .track audio {
     width: 100%;
     height: 32px;
-    margin-top: 8px;
+    margin-top: 6px;
+}
+
+.track.rank01:hover {
+    border-color: rgba(255, 215, 0, 255);
+}
+.track.rank02:hover {
+    border-color: rgba(192, 192, 192, 255);
+}
+.track.rank03:hover {
+    border-color: rgba(205, 127, 50, 255);
 }
