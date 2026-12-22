@@ -518,6 +518,9 @@ a:visited {color:rgb(155, 5, 155)}
     margin: 0;
     color: #aaa;
     font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 .track {
     position: relative;
@@ -590,12 +593,12 @@ a:visited {color:rgb(155, 5, 155)}
     margin-top: 6px;
 }
 
-.track.rank01:hover {
+.track.rank01:hover, .track.rank01 {
     border-color: rgba(255, 215, 0, 255);
 }
-.track.rank02:hover {
+.track.rank02:hover, .track.rank02 {
     border-color: rgba(192, 192, 192, 255);
 }
-.track.rank03:hover {
+.track.rank03:hover, .track.rank03 {
     border-color: rgba(205, 127, 50, 255);
 }
